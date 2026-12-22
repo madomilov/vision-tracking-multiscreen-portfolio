@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Two-window room</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23e3261b'/></svg>">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
+</head>
+<body>
+<canvas id="view" aria-label="A paper-white room with boxes, seen through this browser window"></canvas>
+
+<section id="panel">
+  <figure id="preview" hidden><canvas id="cam" width="192" height="144" aria-label="Your camera, with your face outlined"></canvas></figure>
+  <p id="status" role="status"></p>
+  <p id="hint" hidden></p>
+  <div class="row">
+    <button id="open" class="main">Open another window</button>
+    <button id="camera">Use my camera</button>
+    <button id="recentre" hidden>Recentre</button>
+  </div>
+  <p id="privacy">Video stays on this computer. Nothing is recorded or sent.</p>
+  <details>
+    <summary>Settings</summary>
+    <label>Screen size <output id="inchesOut"></output><input id="inches" type="range" min="11" max="49" step="0.5"></label>
+    <label>Head movement <output id="gainOut"></output><input id="gain" type="range" min="0.5" max="3" step="0.1"></label>
+    <label>Window positions
+      <select id="place">
+        <option value="auto">Automatic</option>
+        <option value="screen">From the screen</option>
+        <option value="row">Side by side</option>
+      </select>
+    </label>
+    <button id="left" hidden>Move this window left</button>
+    <p>Press H to hide this panel.</p>
+  </details>
+</section>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
