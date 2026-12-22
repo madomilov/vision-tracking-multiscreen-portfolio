@@ -1,9 +1,9 @@
-# Two-window room
+# Vision tracking multiscreen portfolio
 
 A portfolio where every browser window is a hole cut into the same room. The view follows your head,
 and the room notices what you look at.
 
-Online: https://madomilov.github.io/two-window-room/
+Online: https://madomilov.github.io/vision-tracking-multiscreen-portfolio/
 
 ## Run it
 
