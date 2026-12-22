@@ -4,7 +4,7 @@ const STALE = 2500;
 export function createSync() {
   const id = crypto.randomUUID();
   const channel = new BroadcastChannel('two-window-room');
-  const me = { id, rank: Date.now(), x: 0, y: 0, w: 0, h: 0, camera: false, face: false };
+  const me = { id, rank: Date.now(), x: 0, y: 0, w: 0, h: 0, camera: false, face: false, card: null };
   const peers = new Map();
   const listeners = {};
   let offset = null, sent = '', sentAt = 0;
@@ -34,7 +34,7 @@ export function createSync() {
     if (data.type === 'window') {
       const isNew = !peers.has(data.from);
       peers.set(data.from, { ...data.win, at: performance.now() });
-      if (isNew) { announce(); listeners.join?.(); }
+      if (isNew) { announce(); listeners.join?.(data.win); }
     } else if (data.type === 'bye') peers.delete(data.from);
     else if (data.type === 'ranks') { if (id in data.ranks) me.rank = data.ranks[id]; }
     listeners[data.type]?.(data);

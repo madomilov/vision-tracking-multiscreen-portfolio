@@ -2,30 +2,38 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width">
-<title>Two-window room</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Timur Madomilov Rizoeva</title>
+<meta name="description" content="Computer engineering student in Lleida, Spain. Computer vision, embedded hardware and 3D, in a room your browser windows look into.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%23e3261b'/></svg>">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js"}}</script>
 </head>
 <body>
-<canvas id="view" aria-label="A paper-white room with boxes, seen through this browser window"></canvas>
+<canvas id="view" aria-hidden="true"></canvas>
+<nav id="labels" aria-label="Projects"></nav>
 
-<section id="panel">
+<section id="panel" aria-label="About and controls">
+  <button id="tuck" class="corner" aria-label="Hide this panel">×</button>
+  <h1>Timur Madomilov Rizoeva</h1>
+  <p id="intro">I’m a computer engineering student in Lleida, Spain. This window looks into my room. <span class="desk">Open another one and you’ll see more of it.</span></p>
   <figure id="preview" hidden><canvas id="cam" width="192" height="144" aria-label="Your camera, with your face outlined"></canvas></figure>
   <p id="status" role="status"></p>
   <p id="hint" hidden></p>
   <div class="row">
-    <button id="open" class="main">Open another window</button>
-    <button id="camera">Use my camera</button>
-    <button id="recentre" hidden>Recentre</button>
+    <button id="open" class="main desk">Open another window</button>
+    <button id="tilt" class="main" hidden>Tilt to look around</button>
+    <button id="camera">Let it see you</button>
+    <button id="calibrate" class="main" hidden>Let it see where you look</button>
   </div>
-  <p id="privacy">Video stays on this computer. Nothing is recorded or sent.</p>
+  <p id="privacy">Your video stays on this device. Nothing is recorded or sent.</p>
+  <p class="links"><a href="cv.html">Just show me the CV</a> <a href="https://linkedin.com/in/timur-madomilov-rizoeva/" target="_blank" rel="noopener">LinkedIn</a> <a href="https://www.hackster.io/madomilovtimur" target="_blank" rel="noopener">Hackster</a></p>
   <details>
     <summary>Settings</summary>
-    <label>Screen size <output id="inchesOut"></output><input id="inches" type="range" min="11" max="49" step="0.5"></label>
+    <button id="recentre" hidden>Recentre on my head</button>
+    <label>Screen size <output id="inchesOut"></output><input id="inches" type="range" min="5" max="49" step="0.5"></label>
     <label>Head movement <output id="gainOut"></output><input id="gain" type="range" min="0.5" max="3" step="0.1"></label>
-    <label>Window positions
+    <label class="desk">Window positions
       <select id="place">
         <option value="auto">Automatic</option>
         <option value="screen">From the screen</option>
@@ -33,9 +41,22 @@
       </select>
     </label>
     <button id="left" hidden>Move this window left</button>
-    <p>Press H to hide this panel.</p>
+    <p class="desk">Press H to hide all text. Click the room to bring other windows to the front.</p>
   </details>
 </section>
+<button id="controls" hidden>Controls</button>
+
+<article id="card" tabindex="-1" aria-labelledby="cardTitle" hidden>
+  <button id="close" class="corner" aria-label="Close">×</button>
+  <h2 id="cardTitle"></h2>
+  <p id="cardBody"></p>
+  <div class="row"><button id="cardAction" class="main"></button><a id="cardLink" class="button" target="_blank" rel="noopener"></a></div>
+  <p id="cardMeta"></p>
+</article>
+
+<p id="lead" role="status" hidden></p>
+<noscript><p id="fallback">This room needs JavaScript. <a href="cv.html">Read the CV instead</a>.</p></noscript>
+<p id="fallback" class="js" hidden>This browser can’t draw the room. <a href="cv.html">Read the CV instead</a>.</p>
 
 <script type="module" src="main.js"></script>
 </body>
